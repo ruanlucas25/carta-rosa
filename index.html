@@ -121,7 +121,7 @@ function drawEnvelope(c, T) {
   };
 
   if (open) flap();
-  if (T > 6.0) drawLetter(c, T);
+  if (T > 5.2) drawLetter(c, T);
 
   // front pocket (left / right / bottom triangles)
   poly(c, [[EL, ET], [MX, CY], [EL, EB]], gold(.40));
@@ -149,7 +149,7 @@ function drawLetter(c, T) {
     // little tab on the top edge
   poly(c, [[MX - 20, top], [MX, top - 20], [MX + 20, top]], gold(.8, 1));
 }
-const letterTop = T => lerp(880, 300, eo3((T - 6.05) / .95));
+const letterTop = T => lerp(880, 300, eo3((T - 5.25) / .8));
 
 function drawSeal(c, T) {
   const cx = 546, cy = 845, pul = 1 + .035 * Math.sin(T * 3.2);
@@ -386,13 +386,13 @@ function drawHeart(c, x, y, s, sy) {
 }
 
 function drawLetterText(c, T) {
-  if (T < 6.0 || T > 9.4) return;
+  if (T < 5.3 || T > 8.8) return;
   if (!fitted) fitLines(c);
   const top = letterTop(T);
-  let a = sstep(6.1, 6.4, T) * (1 - sstep(9.0, 9.35, T));
+  let a = sstep(5.45, 5.75, T) * (1 - sstep(8.45, 8.8, T));
   c.save();
   c.beginPath(); [[0, 0], [W, 0], [W, ET], [ER, ET], [MX, CY], [EL, ET], [0, ET]].forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.clip();
-  const dis = sstep(8.65, 9.25, T);
+  const dis = sstep(8.1, 8.7, T);
   lines.forEach((L, li) => {
     c.font = `italic ${L.wt} ${L.size}px ${SERIF}`; c.textAlign = L.align; c.textBaseline = 'alphabetic';
     const jx = dis ? (Math.random() - .5) * 10 * dis : 0, fl = dis ? (Math.random() < .35 ? .2 : 1) : 1;
@@ -400,7 +400,7 @@ function drawLetterText(c, T) {
     c.fillText(L.t, L.x + jx, top + L.off);
     c.shadowBlur = 0; c.fillText(L.t, L.x + jx, top + L.off);
   });
-  const hp = sstep(6.75, 8.4, T);
+  const hp = sstep(6.0, 7.8, T);
   if (hp > 0) { c.globalAlpha = a; drawHeart(c, MX, top + 502, 1.1, (.22 + .78 * hp) * (1 + .05 * Math.sin(T * 6))); }
   c.restore();
 }
@@ -427,10 +427,10 @@ function drawPetals(c, T) {
 function drawGlow(c, T) {
   const a = Math.max(sstep(8.4, 9.4, T) * (1 - .8 * sstep(10.1, 10.8, T)), .1 * sstep(10.8, 11.8, T));
   if (a <= 0) return;
-  const r = lerp(230, 345, sstep(8.5, 9.4, T)) * (1 - .1 * sstep(10.8, 12, T));
+  const r = lerp(260, 400, sstep(8.5, 9.4, T)) * (1 - .1 * sstep(10.8, 12, T));
   const cy = lerp(650, 628, sstep(8.5, 9.4, T));
   const g = c.createRadialGradient(546, cy, 0, 546, cy, r);
-  g.addColorStop(0, `rgba(255,74,84,${.85 * a})`); g.addColorStop(.4, `rgba(238,44,60,${.5 * a})`);
+  g.addColorStop(0, `rgba(255,74,84,${a})`); g.addColorStop(.4, `rgba(238,44,60,${.65 * a})`);
   g.addColorStop(.75, `rgba(160,18,36,${.16 * a})`); g.addColorStop(1, 'rgba(120,8,24,0)');
   c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
 }
@@ -476,6 +476,22 @@ function frame(now) {
   ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = mA;
 
   drawLetterText(ctx, T);
+  if (T > 8.8) {
+    ctx.save();
+    const fa = Math.min(1, (T - 8.8) / .8) * mA;
+    ctx.globalAlpha = .9 * fa;
+    ctx.font = "700 30px 'JetBrains Mono', monospace";
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < 26; i++) {
+      const ang = T * .45 + i / 26 * Math.PI * 2;
+      const rx = 300, ry = 215;
+      const bx = 554 + Math.cos(ang) * rx, by = 628 + Math.sin(ang) * ry;
+      ctx.fillStyle = i % 3 ? '#ff8fab' : '#ffd7e2';
+      ctx.shadowColor = 'rgba(255,120,160,.9)'; ctx.shadowBlur = 10;
+      ctx.fillText(i % 4 ? '✿' : '❀', bx, by);
+    }
+    ctx.restore();
+  }
   ctx.save();
   ctx.globalAlpha = .85 * mA;
   ctx.font = "600 34px 'JetBrains Mono', monospace";
