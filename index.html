@@ -146,8 +146,6 @@ function drawLetter(c, T) {
   rows(c, x0, x1, top, y1, .52, .40, v => rgb(255 * v, 196 * v, 132 * v));
   c.lineJoin = 'miter';
   c.strokeStyle = gold(.88, 1); c.lineWidth = 7; c.strokeRect(x0, top, x1 - x0, 570);
-    // little tab on the top edge
-  poly(c, [[MX - 20, top], [MX, top - 20], [MX + 20, top]], gold(.8, 1));
 }
 const letterTop = T => lerp(880, 300, eo3((T - 5.25) / .8));
 
