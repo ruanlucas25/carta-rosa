@@ -386,13 +386,13 @@ function drawHeart(c, x, y, s, sy) {
 }
 
 function drawLetterText(c, T) {
-  if (T < 6.0 || T > 8.2) return;
+  if (T < 6.0 || T > 9.4) return;
   if (!fitted) fitLines(c);
   const top = letterTop(T);
-  let a = sstep(6.1, 6.4, T) * (1 - sstep(7.85, 8.15, T));
+  let a = sstep(6.1, 6.4, T) * (1 - sstep(9.0, 9.35, T));
   c.save();
   c.beginPath(); [[0, 0], [W, 0], [W, ET], [ER, ET], [MX, CY], [EL, ET], [0, ET]].forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.clip();
-  const dis = sstep(7.5, 8.1, T);
+  const dis = sstep(8.65, 9.25, T);
   lines.forEach((L, li) => {
     c.font = `italic ${L.wt} ${L.size}px ${SERIF}`; c.textAlign = L.align; c.textBaseline = 'alphabetic';
     const jx = dis ? (Math.random() - .5) * 10 * dis : 0, fl = dis ? (Math.random() < .35 ? .2 : 1) : 1;
@@ -400,7 +400,7 @@ function drawLetterText(c, T) {
     c.fillText(L.t, L.x + jx, top + L.off);
     c.shadowBlur = 0; c.fillText(L.t, L.x + jx, top + L.off);
   });
-  const hp = sstep(6.75, 7.6, T);
+  const hp = sstep(6.75, 8.4, T);
   if (hp > 0) { c.globalAlpha = a; drawHeart(c, MX, top + 502, 1.1, (.22 + .78 * hp) * (1 + .05 * Math.sin(T * 6))); }
   c.restore();
 }
