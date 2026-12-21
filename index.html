@@ -22,7 +22,7 @@
 const W = 1080, H = 1570;                 // logical stage (camera framing of the reference)
 const CW = 6.9, CH = 11.7;                // ASCII cell size
 const COLS = Math.ceil(W / CW), ROWS = Math.ceil(H / CH);
-const TOTAL = 17.6;                       // loop length (s)
+const TOTAL = 20;                       // loop length (s)
 const MONO  = "'JetBrains Mono','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace";
 const SERIF = "'Lora','Georgia','Times New Roman',serif";
 
@@ -408,7 +408,7 @@ function drawLetterText(c, T) {
 /* falling petals */
 const petals = []; let petalNext = 9.6;
 function updatePetals(T, dt) {
-  if (T > petalNext && T < 16.2) {
+  if (T > petalNext) {
     petalNext = T + .14 + Math.random() * .34;
     petals.push({ x: RC.x + (Math.random() - .5) * 300, y: RC.y + 10 + Math.random() * 150, vy: 26 + Math.random() * 40, ph: Math.random() * 6.28, r: 4.5 + Math.random() * 3.4, life: 0 });
   }
@@ -444,7 +444,7 @@ function reset() { P.n = 0; petals.length = 0; petalNext = 9.6; prevT = 0; }
 function frame(now) {
   requestAnimationFrame(frame);
   const prevTT = T;
-  T = freeze != null ? freeze : ((now - t0) / 1000) % TOTAL;
+  T = freeze != null ? freeze : Math.min((now - t0) / 1000, TOTAL - .05);
   let dt = clamp(T - prevTT, 0, .05);
   if (T < prevTT - .5) { reset(); dt = 0; }
 
@@ -457,7 +457,7 @@ function frame(now) {
   if (freeze == null) { updateParticles(T, dt); updatePetals(T, dt); }
 
   /* compose */
-  const mA = 1 - sstep(16.5, 17.3, T);
+  const mA = 1;
   ctx.setTransform(K, 0, 0, K, 0, 0);
   ctx.globalAlpha = 1; ctx.fillStyle = '#030307'; ctx.fillRect(0, 0, W, H);
   for (const s of stars) {
