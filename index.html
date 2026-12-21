@@ -147,7 +147,7 @@ function drawLetter(c, T) {
   c.lineJoin = 'miter';
   c.strokeStyle = gold(.88, 1); c.lineWidth = 7; c.strokeRect(x0, top, x1 - x0, 570);
 }
-const letterTop = T => lerp(880, 300, eo3((T - 5.25) / .8));
+const letterTop = T => 300;
 
 function drawSeal(c, T) {
   const cx = 546, cy = 845, pul = 1 + .035 * Math.sin(T * 3.2);
@@ -408,7 +408,7 @@ const petals = []; let petalNext = 9.6;
 function updatePetals(T, dt) {
   if (T > petalNext) {
     petalNext = T + .14 + Math.random() * .34;
-    petals.push({ x: RC.x + (Math.random() - .5) * 300, y: RC.y + 10 + Math.random() * 150, vy: 26 + Math.random() * 40, ph: Math.random() * 6.28, r: 4.5 + Math.random() * 3.4, life: 0 });
+    petals.push({ x: RC.x + (Math.random() - .5) * 300, y: RC.y + 10 + Math.random() * 150, vy: 26 + Math.random() * 40, ph: Math.random() * 6.28, r: 6 + Math.random() * 4.5, life: 0 });
   }
   for (let i = petals.length - 1; i >= 0; i--) { const p = petals[i]; p.life += dt; p.y += p.vy * dt; p.x += Math.sin(p.life * 2 + p.ph) * 14 * dt; p.vy += 8 * dt; if (p.y > 1240) petals.splice(i, 1); }
 }
@@ -416,7 +416,7 @@ function drawPetals(c, T) {
   c.save(); c.shadowColor = 'rgba(255,40,60,.9)'; c.shadowBlur = 9;
   for (const p of petals) {
     const a = clamp(p.life / .4) * (1 - sstep(1120, 1240, p.y));
-    c.fillStyle = `rgba(255,${50 + 20 * Math.sin(p.ph) | 0},68,${a})`;
+    c.fillStyle = `rgba(255,${110 + 40 * Math.sin(p.ph) | 0},150,${a})`;
     c.beginPath(); c.ellipse(p.x, p.y, p.r * .8, p.r * 1.25, Math.sin(p.life * 3 + p.ph) * .8, 0, 7); c.fill();
   }
   c.restore();
